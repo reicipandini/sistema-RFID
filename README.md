@@ -1,12 +1,16 @@
 # 🔐 Sistema de Controle de Acesso RFID com ESP32
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/ESP32-IoT-blue?style=for-the-badge&logo=espressif](https://img.shields.io/badge/ESP32-IoT-blue?style=for-the-badge\&logo=espressif)" />   \<img src="[https://img.shields.io/badge/C%2B%2B-Arduino-orange?style=for-the-badge&logo=cplusplus](https://img.shields.io/badge/C%2B%2B-Arduino-orange?style=for-the-badge\&logo=cplusplus)" />   \<img src="[https://img.shields.io/badge/Simulação-Wokwi-green?style=for-the-badge](https://img.shields.io/badge/Simulação-Wokwi-green?style=for-the-badge)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/ESP32-IoT-blue?style=for-the-badge&logo=espressif" alt="ESP32 IoT" />
+  <img src="https://img.shields.io/badge/C%2B%2B-Arduino-orange?style=for-the-badge&logo=cplusplus" alt="C++ Arduino" />
+  <img src="https://img.shields.io/badge/Simula%C3%A7%C3%A3o-Wokwi-green?style=for-the-badge" alt="Simulação Wokwi" />
+</p>
 
 ## 📌 Sobre o projeto
 
-Este projeto consiste no desenvolvimento de um sistema de controle de acesso utilizando tecnologia RFID (Radio Frequency Identification), integrado a um microcontrolador ESP32.
+Este projeto consiste no desenvolvimento de um sistema de controle de acesso utilizando tecnologia RFID (*Radio Frequency Identification*), integrado a um microcontrolador **ESP32**.
 
-A proposta é identificar cartões por meio de seus códigos UID, verificar se estão cadastrados como autorizados e controlar a liberação ou negação do acesso através de um LED.
+A proposta é identificar cartões por meio de seus códigos UID, verificar se estão cadastrados como autorizados e controlar a liberação ou negação do acesso por meio de um LED.
 
 O projeto foi desenvolvido e testado no simulador **Wokwi**, permitindo reproduzir o funcionamento de um sistema embarcado sem a necessidade de componentes físicos.
 
@@ -22,41 +26,41 @@ O projeto foi desenvolvido e testado no simulador **Wokwi**, permitindo reproduz
 
 ## 🧰 Tecnologias e componentes
 
-| Componente     | Utilização                   |
-| -------------- | ---------------------------- |
-| ESP32          | Microcontrolador principal   |
-| RFID RC522     | Leitura dos cartões          |
-| LED            | Indicação visual do acesso   |
-| Resistor 220 Ω | Limitação de corrente do LED |
-| C++            | Desenvolvimento da lógica    |
-| Wokwi          | Simulação do circuito        |
+| Componente | Utilização |
+| :--- | :--- |
+| **ESP32** | Microcontrolador principal |
+| **RFID RC522** | Leitura dos cartões |
+| **LED** | Indicação visual do acesso |
+| **Resistor 220 Ω** | Limitação de corrente do LED |
+| **C++** | Desenvolvimento da lógica |
+| **Wokwi** | Simulação do circuito |
 
 ## 🔌 Ligações do circuito
 
-| ESP32 | Componente   |
-| ----- | ------------ |
-| 3V3   | RC522 - 3.3V |
-| GND   | RC522 - GND  |
-| D5    | RC522 - SDA  |
-| D18   | RC522 - SCK  |
-| D23   | RC522 - MOSI |
-| D19   | RC522 - MISO |
-| D21   | RC522 - RST  |
-| D2    | LED - Anodo  |
+| ESP32 | Componente |
+| :--- | :--- |
+| **3V3** | RC522 - 3.3V |
+| **GND** | RC522 - GND |
+| **D5** | RC522 - SDA |
+| **D18** | RC522 - SCK |
+| **D23** | RC522 - MOSI |
+| **D19** | RC522 - MISO |
+| **D21** | RC522 - RST |
+| **D2** | LED - Ânodo |
 
-O catodo do LED é conectado ao resistor de 220 Ω, que posteriormente é ligado ao GND.
+O cátodo do LED é conectado ao resistor de 220 Ω, que em seguida é ligado ao **GND**.
 
 ## 💻 Cartões cadastrados
 
 O sistema utiliza uma lista de códigos UID para identificar os cartões autorizados.
 
-| Cartão   | UID        | Resultado       |
-| -------- | ---------- | --------------- |
-| Azul     | `01020304` | Acesso liberado |
-| Verde    | `11223344` | Acesso liberado |
+| Cartão | UID | Resultado |
+| :--- | :--- | :--- |
+| Azul | `01020304` | Acesso liberado |
+| Verde | `11223344` | Acesso liberado |
 | Vermelho | `AABBCCDD` | Acesso liberado |
 
-Os demais cartões utilizados na simulação não cadastrados na lista recebem acesso negado.
+Os demais cartões utilizados na simulação que não estiverem cadastrados na lista recebem **acesso negado**.
 
 ## 🧠 Funcionamento do sistema
 
@@ -75,11 +79,11 @@ O projeto foi desenvolvido no Wokwi, utilizando um ESP32, um leitor RFID RC522 e
 
 ## 📷 Demonstração
 
-As imagens abaixo podem ser adicionadas à pasta `images` do repositório:
+As imagens abaixo podem ser adicionadas à pasta `images/` do repositório:
 
-- `circuito.png` – Montagem completa do circuito.
-- `codigo.png` – Cadastro dos cartões autorizados.
-- `teste-rfid.png` – Teste do cartão vermelho com acesso liberado.
+- `images/circuito.png` – Montagem completa do circuito.
+- `images/codigo.png` – Cadastro dos cartões autorizados.
+- `images/teste-rfid.png` – Teste do cartão vermelho com acesso liberado.
 
 ## 🎯 Objetivo de aprendizagem
 
