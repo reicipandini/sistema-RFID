@@ -1,0 +1,113 @@
+
+#include <SPI.h>
+#include <MFRC522.h>
+
+// Pinos do ESP32
+#define SS_PIN 5
+#define RST_PIN 21
+#define LED_PIN 2
+
+MFRC522 rfid(SS_PIN, RST_PIN);
+
+// Cartoes autorizados
+const byte TOTAL = 3;
+
+String autorizados[TOTAL] = {
+  "01020304",
+  "11223344",
+  "AABBCCDD"
+};
+
+// Controle de leitura
+const unsigned long BLOQUEIO = 1500;
+unsigned long ultimaLeitura = 0;
+
+// Configuracao do LED
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, LOW);
+
+  SPI.begin();
+  rfid.PCD_Init();
+
+  delay(50);
+
+  Serial.println("=== CONTROLE DE ACESSO RFID ===");
+  Serial.println("Aproxime um cartao...");
+}
+
+// Le UID do cartao
+String lerUID() {
+  String uid = "";
+
+  for (byte i = 0; i < rfid.uid.size; i++) {
+    if (rfid.uid.uidByte[i] < 0x10) {
+      uid += "0";
+    }
+
+    uid += String(rfid.uid.uidByte[i], HEX);
+  }
+
+  uid.toUpperCase();
+
+  return uid;
+}
+
+// Verifica autorizacao
+bool estaAutorizado(String uid) {
+  for (byte i = 0; i < TOTAL; i++) {
+    if (uid == autorizados[i]) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+// Pisca o LED tres vezes
+void piscarLed(byte vezes) {
+  for (byte i = 0; i < vezes; i++) {
+    digitalWrite(LED_PIN, HIGH);
+    delay(150);
+
+    digitalWrite(LED_PIN, LOW);
+    delay(150);
+  }
+}
+
+// Controle principal
+void loop() {
+
+  if (!rfid.PICC_IsNewCardPresent()) return;
+  if (!rfid.PICC_ReadCardSerial()) return;
+
+  String uid = lerUID();
+
+  rfid.PICC_HaltA();
+  rfid.PCD_StopCrypto1();
+
+  if (millis() - ultimaLeitura < BLOQUEIO) return;
+
+  ultimaLeitura = millis();
+
+  Serial.println("Cartao identificado: " + uid);
+
+  if (estaAutorizado(uid)) {
+
+    Serial.println("ACESSO LIBERADO!");
+
+    digitalWrite(LED_PIN, HIGH);
+    delay(2000);
+    digitalWrite(LED_PIN, LOW);
+
+  } else {
+
+    Serial.println("ACESSO NEGADO!");
+
+    piscarLed(3);
+  }
+
+  Serial.println("Aguardando proximo cartao...");
+}
